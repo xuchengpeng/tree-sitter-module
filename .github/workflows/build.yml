@@ -33,12 +33,12 @@ jobs:
           ./batch.sh
           export platform=$(echo ${{ runner.os }} | awk '{print tolower($0)}')
           echo "platform=${platform}" >> $GITHUB_ENV
-          cd dist && zip -r "../${platform}-x64.zip" . && cd ..
+          cd dist && zip -r "../tree-sitter-grammars-${platform}-${{ github.ref_name }}.zip" . && cd ..
       - name: upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.platform }}-x64
-          path: ${{ env.platform }}-x64.zip
+          name: tree-sitter-grammars-${{ env.platform }}
+          path: tree-sitter-grammars-*.zip
           if-no-files-found: error
   release:
     if: github.ref_type == 'tag'
@@ -50,9 +50,9 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: ./
-          pattern: "*-x64"
+          pattern: tree-sitter-grammars-*
           merge-multiple: true
       - name: release
-        run: gh release create ${{ github.ref_name }} *-x64.zip --title "tree-sitter-module ${{ github.ref_name }}" --generate-notes
+        run: gh release create ${{ github.ref_name }} tree-sitter-grammars-*.zip --title "tree-sitter-module ${{ github.ref_name }}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
