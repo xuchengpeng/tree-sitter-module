@@ -1,0 +1,14 @@
+.github/workflows/build.yml
+  h_76dde7977e1f21 36,40-41,53,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "10.40.1",
+  "base_commit_sha": "3c3cb7fd439921d557291ce34fbeb18ae7f134b5",
+  "prompts": {},
+  "humans": {
+    "h_76dde7977e1f21": {
+      "author": "xuchengpeng <chuckxcp@qq.com>"
+    }
+  }
+}
